@@ -27,15 +27,15 @@ schema_list:
     - name: "30A Digital Marketing"
       url: "https://30adigitalmarketing.com/"
     - name: "Mellonstock"
-      url: "https://mellonstock.com/"
+      url: "https://30adigitalmarketing.com/insights/best-local-seo-companies-gulf-coast/#mellonstock"
     - name: "Ceemi Agency Destin"
-      url: "https://ceemiagencydestin.com/"
+      url: "https://30adigitalmarketing.com/insights/best-local-seo-companies-gulf-coast/#ceemi-agency-destin"
     - name: "Gulf Group Software"
-      url: "https://www.gulfgroupsoftware.com/"
+      url: "https://30adigitalmarketing.com/insights/best-local-seo-companies-gulf-coast/#gulf-group-software"
     - name: "Gulf Coast Local"
-      url: "https://gulfcoastlocal.com/"
+      url: "https://30adigitalmarketing.com/insights/best-local-seo-companies-gulf-coast/#gulf-coast-local"
     - name: "Five Channels"
-      url: "https://fivechannels.com/"
+      url: "https://30adigitalmarketing.com/insights/best-local-seo-companies-gulf-coast/#five-channels"
 related:
   - /plans/
   - /markets/
@@ -195,7 +195,7 @@ Local SEO, a written strategy, and monthly reports come with every monthly plan.
 
 ## 2. Mellonstock: Best for Small Businesses on a Limited Budget {#mellonstock}
 
-[Mellonstock](https://mellonstock.com/) is a Fairhope agency founded by Steve Wilson. It focuses on Baldwin County and the wider Gulf Coast and also has clients across the country. Its [monthly marketing plans](https://mellonstock.com/marketing-services/marketing-plans/) cost $300, $600, or $900 a month, with no contract and no setup fee.
+Mellonstock is a Fairhope agency founded by Steve Wilson. It focuses on Baldwin County and the wider Gulf Coast and also has clients across the country. Its monthly marketing plans cost $300, $600, or $900 a month, with no contract and no setup fee.
 
 The $300 Foundation plan covers on-page and technical SEO, Google Business Profile work, 10 citations, one new service or area page a month, and one Google Ads campaign. Higher plans add more citations, pages, profile posts, and campaigns. Ad spend is billed separately, and ads management starts after your first three months. Mellonstock also offers social media management, website care, and AI chatbots.
 
@@ -205,7 +205,7 @@ The $300 Foundation plan covers on-page and technical SEO, Google Business Profi
 
 ## 3. Ceemi Agency Destin: Best for Fixed-Price Packages with a Website Included {#ceemi-agency-destin}
 
-[Ceemi Agency Destin](https://ceemiagencydestin.com/) is based in Miramar Beach and serves small and medium-sized businesses around Destin. Its owner also runs Ceemi Agency of Baltimore. Ceemi sells five monthly packages, from Bronze at $695 to Kryptonite at $1,875, all month to month.
+Ceemi Agency Destin is based in Miramar Beach and serves small and medium-sized businesses around Destin. Its owner also runs Ceemi Agency of Baltimore. Ceemi sells five monthly packages, from Bronze at $695 to Kryptonite at $1,875, all month to month.
 
 Every package includes a custom website or work on your current one, Google Business Profile management, website maintenance, and a CRM, which is software for tracking leads. The packages grow by the number of keywords tracked (3 to 60), cities targeted (10 to 50), and blog post length (300 to 800 words).
 
@@ -215,7 +215,7 @@ Every package includes a custom website or work on your current one, Google Busi
 
 ## 4. Gulf Group Software: Best for Technical SEO and Hand-Coded Websites {#gulf-group-software}
 
-[Gulf Group Software](https://www.gulfgroupsoftware.com/services/seo) is a Pensacola firm. It serves Pensacola, Gulf Breeze, Navarre, Milton, and Perdido Key, plus Baldwin County, Mobile, and Gulfport. Its [pricing page](https://www.gulfgroupsoftware.com/pricing) lists three retainers: $1,000, about $1,600, and $2,400 a month. Website builds cost $7,500 to $14,000.
+Gulf Group Software is a Pensacola firm. It serves Pensacola, Gulf Breeze, Navarre, Milton, and Perdido Key, plus Baldwin County, Mobile, and Gulfport. Its pricing page lists three retainers: $1,000, about $1,600, and $2,400 a month. Website builds cost $7,500 to $14,000.
 
 The work centers on schema (code that labels your content for search engines), indexing, service-and-city pages, and link building within Google's rules. The $2,400 plan adds 15 blog posts and 15 social posts a month. Gulf Group Software hand-codes its websites instead of using templates or page builders.
 
@@ -225,9 +225,9 @@ The work centers on schema (code that labels your content for search engines), i
 
 ## 5. Gulf Coast Local: Best for Baldwin County Businesses That Need a Website First {#gulf-coast-local}
 
-[Gulf Coast Local](https://gulfcoastlocal.com/) is based in Robertsdale. It serves Baldwin County, Mobile County, and the Pensacola area.
+Gulf Coast Local is based in Robertsdale. It serves Baldwin County, Mobile County, and the Pensacola area.
 
-Services include web design, local website hosting, [local SEO](https://gulfcoastlocal.com/local-optimization/), Google Business Profile help, review support, and an AI visibility service. Gulf Coast Local doesn't publish prices. Each quote depends on your competition, your current website, and how many services and areas you need covered.
+Services include web design, local website hosting, local SEO, Google Business Profile help, review support, and an AI visibility service. Gulf Coast Local doesn't publish prices. Each quote depends on your competition, your current website, and how many services and areas you need covered.
 
 **Good fit:** an Alabama business that wants a new website, hosting, and local SEO from one nearby team.
 
@@ -235,7 +235,7 @@ Services include web design, local website hosting, [local SEO](https://gulfcoas
 
 ## 6. Five Channels: Best for SEO and Paid Advertising Together {#five-channels}
 
-[Five Channels](https://fivechannels.com/) has pages for Destin, Fort Walton Beach, Pensacola, Panama City Beach, and 30A and South Walton.
+Five Channels has pages for Destin, Fort Walton Beach, Pensacola, Panama City Beach, and 30A and South Walton.
 
 Five Channels offers SEO and answer engine optimization (AEO), Google Business Profile management, Google and Meta ads, social media, website design, and video, photo, and drone content. Its industries include law firms, dental and med spa practices, home services, real estate, senior care, and veterinary clinics. It quotes each project instead of listing prices.
 
