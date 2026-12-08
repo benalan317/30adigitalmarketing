@@ -1509,3 +1509,15 @@ html { scroll-behavior: smooth; }
 .mc-picks[hidden] { display: none; }
 .mc-wrap table thead th { white-space: normal; }
 @media (max-width: 899px) { .mc-guide .page-hero-photo .page-hero-img { object-position: 16% 50%; } }
+/* Gulf Coast SEO roundup (/insights/best-local-seo-companies-gulf-coast/): Fit Finder results and the at-a-glance table */
+.sr-finder fieldset + fieldset { margin-top: 18px; }
+.sr-result { margin-top: 20px; }
+.sr-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sr-card .mc-card-name { margin-bottom: 6px; }
+.sr-rank { margin: 0 0 6px; font-size: 11px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; color: var(--accent); }
+.sr-card-line { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.sr-result .pw-chooser-note { margin-top: 12px; }
+.sr-wrap table { font-size: 14.5px; }
+@media (max-width: 720px) { .sr-wrap table { min-width: 640px; } }
+.sr-wrap table thead th { white-space: normal; }
+@media (max-width: 560px) { .sr-cards { grid-template-columns: 1fr; } }

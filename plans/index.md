@@ -122,7 +122,7 @@ Layout revised Nov 6, 2026: intro paragraph removed (the lede carries it), choos
 <div class="home-faq-list">
 <details>
 <summary>How much does SEO cost per month?</summary>
-<p>With us, $4,000, $7,000, or $10,000 a month, depending on the level. Across the industry, prices vary widely with scope and quality, so compare what each retainer actually includes.</p>
+<p>With us, $4,000, $7,000, or $10,000 a month, depending on the level. Across the industry, prices vary widely with scope and quality, so compare what each retainer actually includes. We compared the <a href="/insights/best-local-seo-companies-gulf-coast/">published prices of other Gulf Coast SEO companies</a> to show the range.</p>
 </details>
 <details>
 <summary>How do I choose the right level?</summary>

@@ -97,7 +97,7 @@ The first three months run month to month, so you can judge the work before sign
 
 ## Is This the Right Fit?
 
-We're a good fit for established businesses whose website should bring in more inquiries, and who want growth that lasts. We're not a fit if you need page-one rankings in two weeks or links by the hundred. No one can promise the first honestly, and the second can get a site penalized.
+We're a good fit for established businesses whose website should bring in more inquiries, and who want growth that lasts. We're not a fit if you need page-one rankings in two weeks or links by the hundred. No one can promise the first honestly, and the second can get a site penalized. If you're weighing other agencies too, see [how six Gulf Coast SEO companies compare on price and fit](/insights/best-local-seo-companies-gulf-coast/).
 
 </div>
 

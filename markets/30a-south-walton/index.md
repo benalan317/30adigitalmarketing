@@ -76,7 +76,7 @@ You keep the findings whether or not we work together.
 
 ## Is This the Right Fit?
 
-We're a good fit for established South Walton businesses that depend on guests, buyers, or couples finding them online, and for national brands outside the region that want to win on 30A. SEO usually takes six months or more to mature, so it suits businesses planning for more than one season. If a $4,000 monthly plan is beyond your budget today, [Compass](/plans/diy-seo/) lets you run SEO content yourself.
+We're a good fit for established South Walton businesses that depend on guests, buyers, or couples finding them online, and for national brands outside the region that want to win on 30A. SEO usually takes six months or more to mature, so it suits businesses planning for more than one season. If a $4,000 monthly plan is beyond your budget today, [Compass](/plans/diy-seo/) lets you run SEO content yourself. For a side-by-side look at local SEO companies along the Gulf Coast, from $300-a-month plans up, see our [Gulf Coast SEO agency comparison](/insights/best-local-seo-companies-gulf-coast/).
 
 </div>
 

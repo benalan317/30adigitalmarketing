@@ -81,7 +81,7 @@
           "https://www.facebook.com/people/30A-Digital-Marketing/61596096481736/"
         ],
         "founder": { "@type": "Person", "name": "Ben Slaughter" },
-        "areaServed": ["30A", "Santa Rosa Beach", "Destin", "South Walton", "Emerald Coast", "Gulf Coast"],
+        "areaServed": ["30A", "Santa Rosa Beach", "South Walton", "Destin", "Miramar Beach", "Panama City Beach", "Fort Walton Beach", "Navarre", "Pensacola", "Perdido Key", "Gulf Shores", "Orange Beach", "Forgotten Coast", "Emerald Coast", "Northwest Florida", "Alabama Gulf Coast", "Gulf Coast"],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Services",
@@ -152,7 +152,11 @@
     {%- if page.hero_image %}
     "image": "{{ site.url }}/images/{{ page.image_dir | default: 'industries' }}/{{ page.hero_image }}.webp",
     {%- endif %}
+    {%- if page.author_type == "Organization" %}
+    "author": { "@id": "{{ site.url }}/#organization" },
+    {%- else %}
     "author": { "@type": "Person", "name": {{ page.author | jsonify }} },
+    {%- endif %}
     "publisher": { "@id": "{{ site.url }}/#organization" }{% if page.schema_about %},
     "about": {
       "@type": "Place",
@@ -160,6 +164,24 @@
       "containedInPlace": { "@type": "Place", "name": {{ page.schema_about.contained_in | jsonify }} }{% endif %}{% if page.schema_about.same_as %},
       "sameAs": {{ page.schema_about.same_as | jsonify }}{% endif %}
     }{% endif %}
+  }
+  </script>
+  {%- endif %}
+  {%- if page.schema_list %}
+  {%- comment -%} Roundup articles: the companies or things the article lists, in page order. No ratings or review scores. {%- endcomment %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": "{{ page.url | prepend: site.url }}#list",
+    "name": {{ page.schema_list.name | jsonify }},
+    "url": "{{ page.url | prepend: site.url }}",
+    "numberOfItems": {{ page.schema_list.items | size }},
+    "itemListElement": [
+      {%- for it in page.schema_list.items %}
+      { "@type": "ListItem", "position": {{ forloop.index }}, "item": { "@type": "Organization", "name": {{ it.name | jsonify }}, "url": {{ it.url | jsonify }} } }{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
   }
   </script>
   {%- endif %}
