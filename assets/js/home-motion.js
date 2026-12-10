@@ -14,6 +14,16 @@
     }, { threshold: 0 }).observe(hero);
   }
 
+  // Phone menu button in the compact header: opens the main menu, which pins itself to the screen while open.
+  var menuBtn = bar && bar.querySelector('.home-sticky-menu');
+  var mainToggle = document.querySelector('.menu-toggle');
+  if (menuBtn && mainToggle) {
+    menuBtn.addEventListener('click', function () {
+      var hdr = document.getElementById('site-header');
+      if (hdr && !hdr.classList.contains('is-open')) mainToggle.click();
+    });
+  }
+
   // 2. Point of view: split the sentence into words so each darkens in turn as it scrolls into view.
   //    Skipped when motion is turned off or the browser has no scroll-driven animations.
   var supportsScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');

@@ -222,3 +222,26 @@
 .home-sticky a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 760px) { .home-sticky-nav { display: none; } }
 @media (prefers-reduced-motion: reduce) { .home-sticky { transition: none; } }
+
+/* ---------- Phone menu on the homepage ----------
+   The header sits over the hero and scrolls away with it, and an open menu with a list expanded is taller than a phone screen.
+   While the menu is open, pin it to the screen and let it scroll on its own, so every link can be reached from anywhere on the page. */
+@media (max-width: 1279px) {
+  body.home .site-header.is-open {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    max-height: 100vh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+.home-sticky-menu { display: none; }
+@media (max-width: 760px) {
+  .home-sticky-menu {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-left: auto;
+    background: none; color: var(--ink); border: 1px solid var(--ink); font: 500 11px var(--body); letter-spacing: 2.2px; text-transform: uppercase; cursor: pointer;
+  }
+  .home-sticky-inner { gap: 12px; }
+  .home-sticky-cta { padding: 0 14px; }
+  .home-sticky-brand { font-size: 26px; }
+}
+@media (max-width: 400px) { .home-sticky-cta { letter-spacing: 1.4px; padding: 0 10px; } .home-sticky-menu { padding: 0 12px; letter-spacing: 1.6px; } }
+.home-sticky-menu:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
