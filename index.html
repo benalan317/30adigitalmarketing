@@ -5,6 +5,7 @@ seo_title: "Digital Marketing Agency 30A | 30A Digital Marketing"
 description: "A digital marketing agency for established 30A and Gulf Coast businesses: search, AI visibility, and reputation, on flexible plans."
 header_style: overlay
 body_class: home
+motion: true
 ---
 {% comment %}
 PAGE BRIEF (homepage)
@@ -28,16 +29,31 @@ FAQ wording lives in _data/home_faq.yml.
        fetchpriority="high"
        alt="Painted view of a Gulf Coast beach at sunset, with wet sand reflecting orange sky and white coastal villas on the dunes at the right">
   <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-content">
     <span class="eyebrow">Search, reputation, and AI visibility</span>
-    <h1>Be found.<br><em>Be chosen.</em></h1>
+    <h1><span class="hl"><span>Be found.</span></span> <span class="hl"><span><em>Be chosen.</em></span></span></h1>
     <p>You've built a name people on 30A and the Gulf Coast trust. As a digital marketing agency, we help customers find your business, trust it, and take the next step.</p>
     <div class="hero-actions">
       <a class="btn-solid" href="/strategy-call/" data-track="book_call_click" data-loc="hero">Book a Strategy Call</a>
       <a class="link-caps" href="#free-tools" data-track="home_free_tool_click" data-loc="hero" data-label="scroll">Start with a free tool</a>
     </div>
   </div>
+  <span class="hero-cue" aria-hidden="true"></span>
 </section>
+
+<nav class="home-sticky" id="home-sticky" aria-label="Quick links">
+  <div class="home-sticky-inner">
+    <a class="home-sticky-brand" href="/" aria-label="30A Digital Marketing, home">30A</a>
+    <div class="home-sticky-nav">
+      <a href="/services/">Services</a>
+      <a href="/plans/">Plans</a>
+      <a href="/industries/">Industries</a>
+      <a href="/insights/">Insights</a>
+    </div>
+    <a class="home-sticky-cta" href="/strategy-call/" data-track="book_call_click" data-loc="sticky">Book a Strategy Call</a>
+  </div>
+</nav>
 
 <section class="statement">
   <span class="rule" aria-hidden="true"></span>
@@ -253,10 +269,17 @@ FAQ wording lives in _data/home_faq.yml.
 }
 </script>
 
-<section class="cta-band" aria-label="Book a strategy call" data-track-view="call-band">
-  <span class="rule" aria-hidden="true"></span>
-  <h2>Start with a Free Strategy Call.</h2>
-  <p>We'll look at how your business shows up in search and AI answers today and tell you what we'd do first. It costs nothing, and you'll come away with something useful.</p>
-  <a class="btn-solid" href="/strategy-call/" data-track="book_call_click" data-loc="band">Book a Strategy Call</a>
-  <p class="cta-note">Ran the free audit? Email us the report and we'll read it before we talk.</p>
+<section class="cta-close" aria-labelledby="cta-close-title" data-track-view="call-band">
+  <span class="cta-close-rule" aria-hidden="true"></span>
+  <div class="cta-close-inner">
+    <div class="cta-close-head">
+      <span class="eyebrow">Free strategy call</span>
+      <h2 id="cta-close-title"><span class="cl"><span>Start with a</span></span> <span class="cl"><span>Free Strategy</span></span> <span class="cl"><span><em>Call.</em></span></span></h2>
+    </div>
+    <div class="cta-close-side">
+      <p>We'll look at how your business shows up in search and AI answers today and tell you what we'd do first. It costs nothing, and you'll come away with something useful.</p>
+      <a class="btn-solid" href="/strategy-call/" data-track="book_call_click" data-loc="band">Book a Strategy Call <span class="ar" aria-hidden="true">&rarr;</span></a>
+      <p class="cta-note">Ran the free audit? Email us the report and we'll read it before we talk.</p>
+    </div>
+  </div>
 </section>

@@ -1,0 +1,224 @@
+/*
+  Homepage motion (loaded only on pages with `motion: true` in their front matter; today, the homepage).
+
+  How it works
+  - Everything is wrapped in "prefers-reduced-motion: no-preference". Visitors who turn motion off see the plain page.
+  - Scroll effects use CSS scroll-driven animations (animation-timeline: view() / scroll()). Browsers without them
+    show the finished page with no motion, so nothing is ever hidden.
+  - Dashed lines use one rule: dash 14px, gap 10px, and the line ends on a full dash. Fixed rules are 5 dashes (110px).
+    The step connectors round their length to a whole number of dashes, so both ends match.
+  - Keep moves small: 24px at most, 0.5 to 1.2 seconds, one easing curve.
+  - JS (assets/js/home-motion.js) only splits the point-of-view sentence into words and shows the compact header.
+*/
+
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes mo-fade   { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes mo-up     { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes mo-rise   { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes mo-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @keyframes mo-bloom  { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: .55; } }
+  @keyframes mo-lay    { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0); } }
+  @keyframes mo-wipe   { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes mo-draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes mo-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes mo-grow   { from { transform: scaleX(0); } to { transform: none; } }
+  @keyframes mo-ink    { from { color: #C9C2B4; } to { color: var(--ink); } }
+  @keyframes mo-cue    { 0% { top: -100%; } 60%, 100% { top: 100%; } }
+  @keyframes mo-warm   { 0% { background-color: #F4F0E7; } 60% { background-color: #F3E8DD; } 100% { background-color: #ECDDD3; } }
+  @keyframes mo-sink   { from { transform: translateY(0); background-color: #EBC07A; } to { transform: translateY(calc(100vh - 220px)); background-color: #C66D54; } }
+  @keyframes mo-parallax { from { opacity: .2; transform: translateY(110px); } to { opacity: 1; transform: none; } }
+
+  :root { interpolate-size: allow-keywords; }
+
+  /* ---------- Hero: plays once when the page opens ---------- */
+  .hero-photo { animation: mo-settle 3.4s cubic-bezier(.22, 1, .36, 1) both; }
+  .hero-glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(62% 42% at 50% 64%, rgba(255, 196, 128, .34), rgba(255, 196, 128, 0) 70%);
+    animation: mo-bloom 5s ease-out .6s both;
+  }
+  .home .header-inner { animation: mo-fade 1.2s ease .9s both; }
+  .hero h1 .hl { display: block; overflow: hidden; padding: .04em .2em .12em; margin: -.04em -.2em -.12em; }
+  .hero h1 .hl > span { display: block; animation: mo-rise 1.1s cubic-bezier(.22, 1, .36, 1) .3s both; }
+  .hero h1 .hl + .hl > span { animation-delay: .8s; }
+  .hero-content .eyebrow { animation: mo-up 1s cubic-bezier(.22, 1, .36, 1) .1s both; }
+  .hero-content > p { animation: mo-up 1s cubic-bezier(.22, 1, .36, 1) 1.4s both; }
+  .hero-actions { animation: mo-up 1s cubic-bezier(.22, 1, .36, 1) 1.6s both; }
+  .hero-cue { position: absolute; left: 50%; bottom: 0; width: 1px; height: 56px; background: rgba(244, 240, 231, .28); overflow: hidden; }
+  .hero-cue::after { content: ""; position: absolute; left: 0; top: -100%; width: 1px; height: 100%; background: var(--oyster); animation: mo-cue 2.6s ease-in-out 2.4s infinite; }
+  @media (max-width: 899px) { .hero-cue { display: none; } }
+
+  /* ---------- Compact header that drops in after the hero ---------- */
+  .home-sticky { transition: transform .5s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .5s; }
+  .home-sticky.is-on { transition-delay: 0s; }
+
+  /* ---------- Buttons, tabs, small details (work in every browser) ---------- */
+  .strip-tabs button { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+  .strip-panel:not([hidden]) { animation: mo-up .6s cubic-bezier(.22, 1, .36, 1) both; }
+  .home-faq-list details::details-content { height: 0; overflow: clip; transition: height .5s cubic-bezier(.22, 1, .36, 1), content-visibility .5s allow-discrete; }
+  .home-faq-list details[open]::details-content { height: auto; }
+  .cta-close .btn-solid .ar { display: inline-block; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+  .cta-close .btn-solid:hover .ar { transform: translateX(4px); }
+  .plan-tile { position: relative; overflow: hidden; }
+  .plan-tile::after {
+    content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; pointer-events: none;
+    background: linear-gradient(100deg, rgba(255, 236, 205, 0), rgba(255, 236, 205, .16), rgba(255, 236, 205, 0));
+    transform: translateX(-170%) skewX(-12deg);
+  }
+  .plan-tile:hover::after { transform: translateX(330%) skewX(-12deg); transition: transform 1.4s cubic-bezier(.22, 1, .36, 1); }
+  .plan-tiles li:nth-child(1) .plan-tile { box-shadow: 0 30px 80px -36px rgba(226, 150, 90, .28); }
+  .plan-tiles li:nth-child(2) .plan-tile { box-shadow: 0 30px 80px -34px rgba(226, 150, 90, .46); }
+  .plan-tiles li:nth-child(3) .plan-tile { box-shadow: 0 30px 80px -32px rgba(226, 150, 90, .66); }
+
+  /* ---------- Plank rules: 5 dashes, 14px each, 10px gaps, so exactly 110px ---------- */
+  .after-book-head::before, .home-insights-head::before, .home-faq-head::before,
+  .industries-strip::before, .plans-teaser::before {
+    content: ""; display: block; width: 110px; height: 4px; margin: 0 auto;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 24px);
+    opacity: .55;
+  }
+  .industries-strip::before { margin-bottom: 36px; }
+  .plans-teaser::before { background: repeating-linear-gradient(90deg, var(--oyster) 0 14px, transparent 14px 24px); }
+
+}
+
+/* ---------- Scroll-driven effects (skipped in browsers that do not support them) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+
+    /* Point of view: the rule draws down, words darken one by one */
+    .statement .rule { transform-origin: top; animation: mo-draw-y linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .statement .eyebrow, .statement p, .statement .link-caps { animation: mo-up linear both; animation-timeline: view(); animation-range: entry 8% cover 34%; }
+    .statement h2 .mo-w {
+      animation: mo-ink linear both; animation-timeline: view();
+      animation-range: cover calc(10% + var(--i, 0) * 1.3%) cover calc(30% + var(--i, 0) * 1.3%);
+    }
+
+    /* Services: hairlines draw across, columns rise one after another */
+    .column { position: relative; animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+    .column:nth-child(2) { animation-range: entry 8% cover 34%; }
+    .column:nth-child(3) { animation-range: entry 16% cover 40%; }
+    .column::before, .after-book-list li::before {
+      content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: var(--ink); opacity: .55;
+      transform-origin: left; animation: mo-draw-x linear both; animation-timeline: view(); animation-range: entry 6% cover 36%;
+    }
+
+    /* Steps: heading, columns, and dashed connectors between the numbers */
+    .after-book-head > *, .free-tools-head > *, .home-insights-head > *, .home-faq-head > *, .industries-strip h2, .plans-teaser > h2, .plans-teaser > p {
+      animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 26%;
+    }
+    .after-book-head::before, .home-insights-head::before, .home-faq-head::before, .industries-strip::before, .plans-teaser::before {
+      animation: mo-lay linear both; animation-timeline: view(); animation-range: entry 0% cover 24%;
+    }
+    .after-book-list li { position: relative; animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .after-book-list li:nth-child(2) { animation-range: entry 8% cover 36%; }
+    .after-book-list li:nth-child(3) { animation-range: entry 16% cover 42%; }
+    @media (min-width: 900px) {
+      .after-book-list li:not(:last-child)::after {
+        content: ""; position: absolute; top: 37px; left: calc(50% + 28px); width: 100%; height: 3px;
+        background: repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 24px) center / 100% 100% no-repeat;
+        opacity: .6;
+        animation: mo-wipe linear both; animation-timeline: view(); animation-range: entry 20% cover 46%;
+      }
+      @supports (width: round(down, 100px, 24px)) {
+        /* Whole dashes only: length = (dashes x 24px) - 10px, centered, so both ends match */
+        .after-book-list li:not(:last-child)::after { background-size: calc(round(down, 100% + 10px, 24px) - 10px) 100%; }
+      }
+    }
+
+    /* Free resources */
+    .steps-mark i { animation: mo-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    .steps-mark i:nth-child(2) { animation-range: entry 4% cover 26%; }
+    .steps-mark i:nth-child(3) { animation-range: entry 8% cover 30%; }
+    .free-tools-list li, .quiz-starter { animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+    .free-tools-list li:nth-child(2) { animation-range: entry 8% cover 34%; }
+    .free-tools-list li:nth-child(3) { animation-range: entry 16% cover 40%; }
+
+    /* Plans */
+    .plan-tiles li { animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .plan-tiles li:nth-child(2) { animation-range: entry 8% cover 36%; }
+    .plan-tiles li:nth-child(3) { animation-range: entry 16% cover 42%; }
+
+    /* Industries, Insights, Questions */
+    .industries-strip .strip-tabs, .industries-strip .strip-panel { animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+    .home-insights .post-grid li { animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .home-insights .post-grid li:nth-child(2) { animation-range: entry 8% cover 36%; }
+    .home-insights .post-grid li:nth-child(3) { animation-range: entry 16% cover 42%; }
+    .home-insights .post-card-img { animation: mo-wipe linear both; animation-timeline: view(); animation-range: entry 4% cover 36%; }
+    .home-insights-inner > .link-caps { animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+    .home-faq-list details { animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+
+    /* Closing section */
+    .cta-close-rule { animation: mo-draw-x linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+    .cta-close .eyebrow { animation: mo-up linear both; animation-timeline: view(); animation-range: entry 14% cover 34%; }
+    .cta-close h2 .cl > span { animation: mo-rise linear both; animation-timeline: view(); animation-range: entry 20% cover 38%; }
+    .cta-close h2 .cl:nth-child(2) > span { animation-range: entry 26% cover 44%; }
+    .cta-close h2 .cl:nth-child(3) > span { animation-range: entry 32% cover 50%; }
+    .cta-close-side { animation: mo-up linear both; animation-timeline: view(); animation-range: entry 24% cover 48%; }
+  }
+
+  /* Dusk: the page warms and a small sun sinks down the right edge as you scroll (wide screens only) */
+  @media (min-width: 1100px) {
+    @supports (animation-timeline: scroll()) {
+      body.home main { animation: mo-warm linear both; animation-timeline: scroll(root); }
+      body.home::before { content: ""; position: fixed; right: 23px; top: 110px; bottom: 110px; width: 1px; background: rgba(29, 48, 53, .14); z-index: 4; pointer-events: none; }
+      body.home::after {
+        content: ""; position: fixed; right: 15px; top: 100px; width: 16px; height: 16px; border-radius: 50%;
+        background-color: #EBC07A; box-shadow: 0 0 0 6px rgba(233, 193, 122, .2); z-index: 5; pointer-events: none;
+        animation: mo-sink linear both; animation-timeline: scroll(root);
+      }
+    }
+  }
+}
+
+/* ---------- Footer reveal: the page slides up and uncovers the footer (tall, wide screens only) ---------- */
+@media (prefers-reduced-motion: no-preference) and (min-width: 961px) and (min-height: 760px) {
+  body.home { timeline-scope: --home-main; }
+  body.home main { position: relative; z-index: 1; view-timeline: --home-main block; background-color: var(--oyster); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55); }
+  body.home .site-footer { position: sticky; bottom: 0; z-index: 0; }
+  @supports (animation-timeline: view()) {
+    body.home .footer-inner { animation: mo-parallax linear both; animation-timeline: --home-main; animation-range: exit 0% exit 52%; }
+    body.home .footer-legal { animation: mo-fade linear both; animation-timeline: --home-main; animation-range: exit 24% exit 56%; }
+    body.home .footer-brand, body.home .footer-col { animation: mo-up linear both; animation-timeline: --home-main; animation-range: exit 6% exit 46%; }
+    body.home .footer-col:nth-of-type(1) { animation-range: exit 10% exit 48%; }
+    body.home .footer-col:nth-of-type(2) { animation-range: exit 14% exit 50%; }
+    body.home .footer-col:nth-of-type(3) { animation-range: exit 18% exit 52%; }
+    body.home .footer-col:nth-of-type(4) { animation-range: exit 22% exit 54%; }
+  }
+}
+
+/* ---------- Closing section (always styled, with or without motion) ---------- */
+.cta-close { max-width: 1360px; margin: 0 auto; padding: 128px var(--gutter) 136px; }
+.cta-close-rule { display: block; height: 1px; background: rgba(29, 48, 53, .3); transform-origin: left; }
+.cta-close-inner { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 48px 64px; }
+.cta-close-head { flex: 1 1 560px; min-width: 0; }
+.cta-close-head .eyebrow { margin-bottom: 32px; color: var(--muted); }
+.cta-close h2 { margin: 0; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(52px, 8.2vw, 124px); line-height: .98; letter-spacing: -1px; }
+.cta-close h2 .cl { display: block; overflow: hidden; padding: .04em .1em .1em; margin: -.04em -.1em -.1em; }
+.cta-close h2 .cl > span { display: block; }
+.cta-close h2 em { font-style: italic; color: var(--accent); }
+.cta-close-side { flex: 1 1 320px; max-width: 400px; padding-bottom: 14px; }
+.cta-close-side > p { margin: 0 0 32px; max-width: none; font-size: 19px; font-weight: 300; line-height: 1.6; color: var(--ink); }
+.cta-close .btn-solid { display: flex; justify-content: space-between; min-height: 60px; padding: 0 28px; }
+.cta-close .cta-note { margin: 20px 0 0; max-width: none; font-size: 14px; font-weight: 300; color: var(--muted); }
+
+/* ---------- Compact header (hidden until the hero has scrolled away; shown by home-motion.js) ---------- */
+.home-sticky {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  background: rgba(244, 240, 231, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(29, 48, 53, .12);
+  transform: translateY(-101%); visibility: hidden;
+}
+.home-sticky.is-on { transform: none; visibility: visible; }
+.home-sticky-inner { max-width: 1360px; margin: 0 auto; padding: 6px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.home-sticky a { color: var(--ink); text-decoration: none; }
+.home-sticky-brand { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: var(--display-weight); font-size: 28px; line-height: 1; letter-spacing: 1.5px; }
+.home-sticky-nav { display: flex; gap: 28px; }
+.home-sticky-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 11px; font-weight: 500; letter-spacing: 2.2px; text-transform: uppercase; }
+.home-sticky-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.home-sticky-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--ink); color: var(--oyster) !important; font-size: 11px; font-weight: 500; letter-spacing: 2.2px; text-transform: uppercase; }
+.home-sticky-cta:hover { background: var(--muted); }
+.home-sticky a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 760px) { .home-sticky-nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .home-sticky { transition: none; } }
