@@ -24,7 +24,6 @@
   @keyframes mo-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   @keyframes mo-grow   { from { transform: scaleX(0); } to { transform: none; } }
   @keyframes mo-ink    { from { color: #C9C2B4; } to { color: var(--ink); } }
-  @keyframes mo-cue    { 0% { top: -100%; } 60%, 100% { top: 100%; } }
   @keyframes mo-warm   { 0% { background-color: #F4F0E7; } 60% { background-color: #F3E8DD; } 100% { background-color: #ECDDD3; } }
   @keyframes mo-sink   { from { transform: translateY(0); background-color: #EBC07A; } to { transform: translateY(calc(100vh - 220px)); background-color: #C66D54; } }
   @keyframes mo-parallax { from { opacity: .2; transform: translateY(110px); } to { opacity: 1; transform: none; } }
@@ -45,9 +44,6 @@
   .hero-content .eyebrow { animation: mo-up 1s cubic-bezier(.22, 1, .36, 1) .1s both; }
   .hero-content > p { animation: mo-up 1s cubic-bezier(.22, 1, .36, 1) 1.4s both; }
   .hero-actions { animation: mo-up 1s cubic-bezier(.22, 1, .36, 1) 1.6s both; }
-  .hero-cue { position: absolute; left: 50%; bottom: 0; width: 1px; height: 56px; background: rgba(244, 240, 231, .28); overflow: hidden; }
-  .hero-cue::after { content: ""; position: absolute; left: 0; top: -100%; width: 1px; height: 100%; background: var(--oyster); animation: mo-cue 2.6s ease-in-out 2.4s infinite; }
-  @media (max-width: 899px) { .hero-cue { display: none; } }
 
   /* ---------- Compact header that drops in after the hero ---------- */
   .home-sticky { transition: transform .5s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .5s; }
