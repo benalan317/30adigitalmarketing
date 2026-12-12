@@ -1528,41 +1528,23 @@ html { scroll-behavior: smooth; }
 @media (max-width: 560px) { .sr-cards { grid-template-columns: 1fr; } }
 
 /* ---------- Design polish, part 2 (Dec 12, 2026) ---------- */
-/* Homepage statement: heading on the left, text on the right */
-.statement { max-width: calc(1240px + 2 * var(--gutter)); margin: 0 auto; align-items: flex-start; text-align: left; gap: 28px; }
-.statement h2 { max-width: 760px; }
-@media (min-width: 900px) {
-  .statement { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 96px; row-gap: 32px; align-items: start; }
-  .statement .rule { grid-column: 1 / -1; }
-  .statement h2 { grid-column: 1; grid-row: 2 / span 2; }
-  .statement p { grid-column: 2; grid-row: 2; padding-top: 8px; }
-  .statement .link-caps { grid-column: 2; grid-row: 3; justify-self: start; }
-}
-
-/* Services on the homepage: one large lead, two smaller */
-.columns-inner { display: grid; grid-template-columns: 1fr; gap: 48px; }
-.column { align-items: flex-start; text-align: left; }
+/* Services on the homepage: one wide lead row, then two equal columns.
+   Every block keeps the same top hairline and the same padding, so the lines line up. */
+.columns-inner { display: grid; grid-template-columns: 1fr; gap: 64px; }
 .column p { max-width: 460px; }
 @media (min-width: 900px) {
-  .columns-inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px 80px; }
-  .column:nth-child(1) { grid-row: 1 / span 2; }
+  .columns-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 80px; }
+  .column { align-items: flex-start; text-align: left; }
+  .column:nth-child(1) {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 80px; align-items: start; padding-top: 40px;
+  }
   .column:nth-child(1) h3 { font-size: clamp(44px, 4.6vw, 64px); line-height: 1.05; }
-  .column:nth-child(1) p { max-width: 520px; font-size: 17px; }
+  .column:nth-child(1) p { max-width: 520px; padding-top: 10px; font-size: 17px; }
 }
 
-/* After you book: heading on the left, the three steps as a list on the right */
-.after-book-head { align-items: flex-start; text-align: left; }
-.after-book-list li { align-items: flex-start; text-align: left; }
-.after-book-list p { max-width: 560px; }
-@media (min-width: 900px) {
-  .after-book-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 96px; align-items: start; }
-  .after-book-head { margin-bottom: 0; }
-  .after-book-list { grid-template-columns: 1fr; gap: 0; }
-  .after-book-list li { padding: 32px 0 40px; }
-  .after-book-list li:first-child { padding-top: 32px; }
-}
-
-/* Free tools: one row each, in path order */
+/* Free tools: one row each, in path order; heading lines up with the rows */
+.free-tools-head { align-items: flex-start; text-align: left; }
 .free-tool { align-items: flex-start; text-align: left; }
 .free-tool p { max-width: 520px; }
 @media (min-width: 900px) {

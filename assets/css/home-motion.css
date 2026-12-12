@@ -82,7 +82,7 @@
       transform-origin: left; animation: mo-draw-x linear both; animation-timeline: view(); animation-range: entry 6% cover 36%;
     }
 
-    /* Steps: heading, columns, and dashed connectors between the numbers */
+    /* Steps: heading and the three steps rise in one after another */
     .after-book-head > *, .free-tools-head > *, .home-insights-head > *, .home-faq-head > *, .industries-strip h2, .plans-teaser > h2, .plans-teaser > p {
       animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 26%;
     }
@@ -92,18 +92,6 @@
     .after-book-list li { position: relative; animation: mo-up linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
     .after-book-list li:nth-child(2) { animation-range: entry 8% cover 36%; }
     .after-book-list li:nth-child(3) { animation-range: entry 16% cover 42%; }
-    @media (min-width: 900px) {
-      .after-book-list li:not(:last-child)::after {
-        content: ""; position: absolute; top: 37px; left: calc(50% + 28px); width: 100%; height: 3px;
-        background: repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 24px) center / 100% 100% no-repeat;
-        opacity: .6;
-        animation: mo-wipe linear both; animation-timeline: view(); animation-range: entry 20% cover 46%;
-      }
-      @supports (width: round(down, 100px, 24px)) {
-        /* Whole dashes only: length = (dashes x 24px) - 10px, centered, so both ends match */
-        .after-book-list li:not(:last-child)::after { background-size: calc(round(down, 100% + 10px, 24px) - 10px) 100%; }
-      }
-    }
 
     /* Free resources */
     .steps-mark i { animation: mo-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
