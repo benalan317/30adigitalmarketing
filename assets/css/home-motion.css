@@ -48,8 +48,6 @@
   .strip-panel:not([hidden]) { animation: mo-up .6s cubic-bezier(.22, 1, .36, 1) both; }
   .home-faq-list details::details-content { height: 0; overflow: clip; transition: height .5s cubic-bezier(.22, 1, .36, 1), content-visibility .5s allow-discrete; }
   .home-faq-list details[open]::details-content { height: auto; }
-  .cta-close .btn-solid .ar { display: inline-block; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
-  .cta-close .btn-solid:hover .ar { transform: translateX(4px); }
 
   /* ---------- Plank rules: 5 dashes, 14px each, 10px gaps, so exactly 110px ---------- */
   .after-book-head::before, .home-insights-head::before, .home-faq-head::before,
@@ -208,7 +206,7 @@
 @media (max-width: 1279px) {
   body.home .site-header.is-open {
     position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-    max-height: 100vh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+    max-height: 100vh; max-height: 100svh; overflow-y: auto; overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
 }

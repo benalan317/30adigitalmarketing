@@ -16,6 +16,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--oyster);
@@ -140,8 +141,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .site-header .nav-calc > a:hover .nav-calc-label { text-decoration-color: currentColor; }
 .nav-tag {
   display: inline-block; padding: 3px 7px 2px;
-  background: var(--accent); color: #fff;
-  font-size: 9px; font-weight: 500; letter-spacing: 1.8px; line-height: 1.2;
+  background: #A8523B; color: #fff;
+  font-size: 11px; font-weight: 500; letter-spacing: 1.4px; line-height: 1.2;
 }
 .brand {
   grid-column: 2; grid-row: 1;
