@@ -8,6 +8,7 @@ h1: "Mini Golf Marketing for Family Attractions and Themed Dining on the Gulf Co
 lede: "Search, reviews and clear pages that get vacationing families through your door, and keep birthday parties and group bookings coming."
 blurb: "Mini-golf, oddity attractions, go-karts, arcades and themed dining that families plan trips around."
 group: industries
+variant: ledger
 order: 6
 related:
   - /industries/lifestyle-brands/

@@ -8,6 +8,7 @@ h1: "Vacation Rental Marketing for 30A and Gulf Coast Property Managers"
 lede: "Search, AI visibility and a direct booking website that bring guests back to you, and bring new homeowners to your management program."
 blurb: "More direct bookings and more owner leads, with less reliance on booking platforms."
 group: industries
+variant: ledger
 order: 1
 related:
   - /services/content/

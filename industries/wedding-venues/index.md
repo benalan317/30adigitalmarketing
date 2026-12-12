@@ -8,6 +8,7 @@ h1: "Wedding Venue Marketing for Coastal Venues on 30A and the Gulf Coast"
 lede: "Search, AI visibility, and a reputation couples trust, so more out-of-state couples book a tour and send an inquiry."
 blurb: "Tour bookings and event inquiries from couples who research from out of state."
 group: industries
+variant: editorial
 order: 4
 related:
   - /industries/hotels-resorts/

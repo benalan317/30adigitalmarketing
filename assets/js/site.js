@@ -755,9 +755,10 @@
 
     var nextLinks = [];
     var ind = a.industry && a.industry !== 'other' ? a.industry : '';
-    nextLinks.push('<li><a href="/roi-calculator/#' + (ind || 'other') + '">' +
+    var roiPlan = ['lantern', 'beacon', 'lighthouse'].indexOf(r.best) > -1 ? '?plan=' + r.best : '';
+    nextLinks.push('<li><a href="/roi-calculator/' + roiPlan + '#' + (ind || 'other') + '" data-track="quiz_roi_click" data-loc="quiz_result" data-label="' + esc(r.best) + '">' +
       (r.best === 'compass' ? 'See what marketing needs to bring in to pay for itself' : 'See what ' + esc(best.name) + ' needs to bring in to pay for itself') +
-      '</a><span>The ROI calculator, opened on your industry.</span></li>');
+      '</a><span>The ROI calculator, opened on your industry' + (roiPlan ? ' and ' + esc(best.name) : '') + '.</span></li>');
     if (r.hasSite) nextLinks.push('<li><a href="/free-audit/">Run a free SEO audit of your site</a><span>About an hour, with three free tools and one AI prompt.</span></li>');
     if (ind) nextLinks.push('<li><a href="/industries/' + ind + '/">How we work with ' + esc(INDUSTRIES[ind]) + '</a><span>What matters most in your industry.</span></li>');
     (a.markets || []).filter(function (m) { return MARKETS[m]; }).slice(0, 2).forEach(function (m) {

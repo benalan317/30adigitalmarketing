@@ -49,6 +49,28 @@ Layout revised Nov 6, 2026: intro paragraph removed (the lede carries it), choos
 </article>
 </div>
 
+<details class="plan-compare" data-track="plans_compare_open" data-loc="plans" data-label="compare">
+<summary>Compare the Three Levels</summary>
+<div class="plan-compare-body">
+<table class="plan-compare-table">
+<caption>How Lantern, Beacon, and Lighthouse Differ</caption>
+<thead>
+<tr><th scope="col"><span class="visually-hidden">Area</span></th><th scope="col">Lantern<span>$4,000 a month</span></th><th scope="col">Beacon<span>$7,000 a month</span></th><th scope="col">Lighthouse<span>$10,000 a month</span></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Best for</th><td data-plan="Lantern">New or established small businesses moving upmarket</td><td data-plan="Beacon">Businesses ready to compete in a busier market</td><td data-plan="Lighthouse">Businesses that want to lead a crowded market, or several markets at once</td></tr>
+<tr><th scope="row">Search foundations</th><td data-plan="Lantern">A site search engines and AI tools understand, with local SEO included</td><td data-plan="Beacon">The same foundations, kept current</td><td data-plan="Lighthouse">The same foundations, kept current</td></tr>
+<tr><th scope="row">Content</th><td data-plan="Lantern">The highest-value content first</td><td data-plan="Beacon">More content each month</td><td data-plan="Lighthouse">The full program, at a faster pace</td></tr>
+<tr><th scope="row">AI visibility</th><td data-plan="Lantern">Clear, consistent facts that AI tools can read</td><td data-plan="Beacon">Visibility in AI answers, with deeper tracking</td><td data-plan="Lighthouse">The full AI visibility program</td></tr>
+<tr><th scope="row">Authority and reputation</th><td data-plan="Lantern">Listings that are accurate everywhere</td><td data-plan="Beacon">Pitching respected sites for links and mentions</td><td data-plan="Lighthouse">Digital PR and reputation work</td></tr>
+<tr><th scope="row">Strategy time</th><td data-plan="Lantern">Written strategy, monthly report, quarterly meeting</td><td data-plan="Beacon">Written strategy, monthly report, quarterly meeting</td><td data-plan="Lighthouse">The same, plus more of our strategy time</td></tr>
+<tr><th scope="row">Getting started</th><td data-plan="Lantern">Three months month to month</td><td data-plan="Beacon">Three months month to month</td><td data-plan="Lighthouse">Three months month to month</td></tr>
+</tbody>
+</table>
+<p class="plan-compare-note">The level sets the pace and volume. The mix of work is chosen for your business after the audit, and you can move up or down later.</p>
+</div>
+</details>
+
 <div class="price-includes">
 <p class="eyebrow">Every Plan Includes</p>
 <ul>

@@ -8,6 +8,7 @@ h1: "Med Spa Marketing for Aesthetics and Wellness Practices on the Gulf Coast"
 lede: "Local search, reviews and AI visibility that bring in the right clients, with the care and credibility your practice depends on."
 blurb: "Med spas and concierge practices that earn patients through trust, reviews and search."
 group: industries
+variant: editorial
 order: 8
 related:
   - /services/ai-search-visibility/

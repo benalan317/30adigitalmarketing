@@ -1571,3 +1571,167 @@ html { scroll-behavior: smooth; }
 /* Pressed state: a small nudge so buttons feel like they respond */
 .btn-solid:active, .btn-outline:active, .tool-card-link:active, .prompt-copy:active, .audit-done:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) { .btn-solid:active, .btn-outline:active, .tool-card-link:active, .prompt-copy:active, .audit-done:active { transform: none; } }
+
+/* ---------- Plans: compare the three levels (Dec 12, 2026) ---------- */
+.plan-compare { margin: 40px 0 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.plan-compare summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; cursor: pointer; list-style: none; font-family: var(--display); font-weight: var(--display-weight); font-size: 24px; line-height: 1.2; }
+.plan-compare summary::-webkit-details-marker { display: none; }
+.plan-compare summary::after { content: "+"; font-family: var(--body); font-size: 24px; font-weight: 300; color: var(--accent); }
+.plan-compare[open] summary::after { content: "\2212"; }
+.plan-compare summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.plan-compare-body { padding: 4px 0 28px; }
+.plan-compare-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.55; }
+.plan-compare-table caption { text-align: left; padding: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.plan-compare-table th, .plan-compare-table td { padding: 16px 20px 16px 0; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.plan-compare-table thead th { border-top: 0; padding-top: 4px; font-family: var(--display); font-weight: var(--display-weight); font-size: 24px; line-height: 1.15; }
+.plan-compare-table thead th span { display: block; margin-top: 4px; font-family: var(--body); font-size: 14px; color: var(--muted); }
+.plan-compare-table thead th:first-child { width: 22%; }
+.plan-compare-table tbody th { font-weight: 500; font-size: 14px; color: var(--ink); }
+.plan-compare-table td { color: var(--muted); }
+.plan-compare-table td:last-child { color: var(--ink); }
+.plan-compare-note { margin: 18px 0 0; max-width: 62ch; font-size: 14px; line-height: 1.6; color: var(--muted); }
+@media (max-width: 760px) {
+  .plan-compare summary { font-size: 21px; }
+  .plan-compare-table, .plan-compare-table tbody, .plan-compare-table tr, .plan-compare-table th, .plan-compare-table td { display: block; width: auto; }
+  .plan-compare-table thead { display: none; }
+  .plan-compare-table caption { display: block; width: auto; }
+  .plan-compare-table tr { padding: 18px 0 8px; border-top: 1px solid var(--rule); }
+  .plan-compare-table tbody th, .plan-compare-table td { padding: 0; border: 0; }
+  .plan-compare-table tbody th { margin-bottom: 8px; font-family: var(--display); font-weight: var(--display-weight); font-size: 20px; }
+  .plan-compare-table td { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 6px 0; font-size: 15px; }
+  .plan-compare-table td::before { content: attr(data-plan); font-weight: 500; color: var(--ink); }
+}
+
+/* ---------- Industry page variants (Dec 12, 2026) ----------
+   Chosen in each industry page's front matter with `variant:`. See _style/DESIGN.md.
+   The copy stays the same; only the presentation changes. */
+.page-body.v-editorial, .page-body.v-ledger, .page-body.v-evidence { counter-reset: vsec; }
+
+/* Editorial: H3 headings hang in a left column, like an architecture or hotel publication. */
+@media (min-width: 1000px) {
+  .page-body.v-editorial { max-width: 1140px; display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 64px; }
+  .v-editorial > * { grid-column: 2; min-width: 0; }
+  .v-editorial > p, .v-editorial > ul { margin: 0 0 1.1em; max-width: 720px; }
+  .v-editorial > p:first-of-type { grid-column: 1 / -1; max-width: 860px; margin-bottom: 1.2em; font-size: 22px; line-height: 1.6; }
+  .v-editorial > h2 { grid-column: 1 / -1; margin: 72px 0 24px; }
+  .v-editorial > h3 { grid-column: 1; margin: 34px 0 0; padding-top: 14px; border-top: 1px solid var(--accent); font-size: 22px; line-height: 1.3; }
+  .v-editorial > h3 + p, .v-editorial > h3 + ul { margin-top: 44px; }
+  .v-editorial > .callout { grid-column: 1 / -1; margin: 64px 0; }
+  .v-editorial > .faq { grid-column: 1 / -1; display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 64px; }
+  .v-editorial > .faq > h2 { grid-column: 1 / -1; }
+  .v-editorial > .faq > p { grid-column: 2; }
+  .v-editorial > .sources { grid-column: 2; }
+}
+
+/* Ledger: bold-led lists become a ruled two-column ledger; H3 sections are numbered. */
+.v-ledger > h3 { counter-increment: vsec; display: flex; align-items: baseline; gap: 16px; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.v-ledger > h3::before { content: counter(vsec, decimal-leading-zero); flex: none; font-family: var(--body); font-size: 13px; font-weight: 500; letter-spacing: 1px; color: var(--accent); }
+.v-ledger > ul:has(> li > strong:first-child) { margin: 28px 0 32px; padding: 0; }
+.v-ledger > ul:has(> li > strong:first-child) > li { margin: 0; padding: 18px 0 20px; border-top: 1px solid var(--rule); }
+.v-ledger > ul:has(> li > strong:first-child) > li::before { content: none; }
+.v-ledger > ul:has(> li > strong:first-child) > li > strong:first-child { display: block; margin-bottom: 6px; font-family: var(--display); font-weight: var(--display-weight); font-size: 21px; line-height: 1.3; }
+@media (min-width: 1000px) {
+  .v-ledger > ul:has(> li > strong:first-child) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin-left: -60px; margin-right: -60px; }
+}
+
+/* Evidence: numbered, ruled H3 rows and a checklist, for buyers who want proof. */
+.v-evidence > h3 { counter-increment: vsec; position: relative; margin: 40px 0 10px; padding: 26px 0 0 64px; border-top: 1px solid var(--rule); }
+.v-evidence > h3::before { content: counter(vsec); position: absolute; left: 0; top: 18px; font-family: var(--display); font-weight: var(--display-weight); font-size: 42px; line-height: 1; color: var(--accent); }
+.v-evidence > h3 + p, .v-evidence > h3 + p + p, .v-evidence > h3 + ul { padding-left: 64px; }
+.v-evidence > ul:has(> li > strong:first-child) > li { padding-left: 34px; }
+.v-evidence > ul:has(> li > strong:first-child) > li::before { top: .35em; left: 4px; width: 7px; height: 12px; background: none; border-right: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(45deg); }
+@media (max-width: 560px) {
+  .v-evidence > h3 { padding-left: 48px; }
+  .v-evidence > h3::before { font-size: 34px; }
+  .v-evidence > h3 + p, .v-evidence > h3 + p + p, .v-evidence > h3 + ul { padding-left: 0; }
+}
+
+/* ---------- Services hub: how the work fits together (Dec 12, 2026) ---------- */
+.vs { margin: 32px 0 48px; }
+.vs-art { display: none; width: 100%; height: auto; }
+.vs-sea path { fill: none; stroke: var(--rule); stroke-width: 1.2; }
+.vs-route { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.vs-house path, .vs-house rect { fill: var(--oyster); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.vs-house path:nth-child(2), .vs-house path:nth-child(3), .vs-house path:last-child { fill: none; }
+.vs-beams path { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 3 7; opacity: 0; transition: opacity .5s ease; }
+.vs-stops circle { fill: var(--oyster); stroke: var(--ink); stroke-width: 1.4; transition: fill .3s ease, stroke .3s ease; }
+.vs-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.vs-list li { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.vs-stop { display: flex; align-items: baseline; gap: 14px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: default; }
+.vs-num { flex: none; font-family: var(--display); font-weight: var(--display-weight); font-size: 28px; line-height: 1; color: var(--accent); }
+.vs-name { font-family: var(--display); font-weight: var(--display-weight); font-size: 22px; line-height: 1.25; }
+.vs-text p { margin: 6px 0 8px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.vs-text a { font-size: 14px; font-weight: 500; text-underline-offset: 5px; }
+.vs-caption { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+/* Enhanced: a route with one open step. */
+.vs.is-enhanced .vs-art { display: block; }
+.vs.is-enhanced .vs-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 0; }
+.vs.is-enhanced .vs-list li { display: contents; }
+.vs.is-enhanced .vs-stop { grid-row: 1; flex-direction: column; align-items: center; gap: 6px; padding: 4px 6px 16px; text-align: center; cursor: pointer; border-bottom: 1px solid var(--rule); }
+.vs.is-enhanced .vs-name { font-size: 19px; }
+.vs.is-enhanced .vs-stop:hover .vs-name { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--rule); }
+.vs.is-enhanced .is-active .vs-stop { border-bottom-color: var(--accent); box-shadow: inset 0 -1px 0 var(--accent); }
+.vs.is-enhanced .vs-text { grid-row: 2; grid-column: 1 / -1; display: none; max-width: 620px; margin: 0 auto; padding: 22px 0 0; text-align: center; }
+.vs.is-enhanced .is-active .vs-text { display: block; animation: vs-in .4s ease both; }
+.vs.is-enhanced .vs-caption { text-align: center; }
+.vs[data-active="1"] .vs-stops circle:nth-child(1),
+.vs[data-active="2"] .vs-stops circle:nth-child(-n+2),
+.vs[data-active="3"] .vs-stops circle,
+.vs[data-active="4"] .vs-stops circle { fill: var(--accent); stroke: var(--accent); }
+.vs[data-active="4"] .vs-beams path { opacity: 1; }
+@keyframes vs-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (min-width: 900px) { .vs { margin-left: -60px; margin-right: -60px; } }
+@media (max-width: 640px) {
+  .vs.is-enhanced .vs-name { font-size: 15px; }
+  .vs.is-enhanced .vs-num { font-size: 22px; }
+  .vs.is-enhanced .vs-stop { padding-left: 2px; padding-right: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs.is-enhanced .is-active .vs-text { animation: none; }
+  .vs-beams path, .vs-stops circle { transition: none; }
+}
+
+/* ---------- Markets hub: illustrated coast map (Dec 12, 2026) ---------- */
+.coast-map { margin: 24px 0 64px; }
+.coast-art { display: block; width: 100%; height: auto; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.cm-water { fill: var(--oyster); }
+.cm-land { fill: var(--sand); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.cm-lagoon { fill: var(--oyster); stroke: var(--ink); stroke-width: .8; }
+.cm-waves path { fill: none; stroke: var(--rule); stroke-width: 1.2; }
+.cm-state { stroke: var(--muted); stroke-width: .8; stroke-dasharray: 3 5; }
+.cm-note, .cm-rose text { font: 500 12px var(--body); letter-spacing: 1.5px; fill: var(--muted); }
+.cm-rose path { fill: none; stroke: var(--muted); stroke-width: 1; }
+.cm-gulf { font: italic 400 22px var(--display); fill: var(--muted); letter-spacing: 1px; }
+.cm-marker { cursor: pointer; text-decoration: none; }
+.cm-marker:focus { outline: none; }
+.cm-dot { fill: var(--ink); stroke: var(--oyster); stroke-width: 2; transition: fill .25s ease; }
+.cm-num { font: 500 11px var(--body); fill: var(--oyster); pointer-events: none; }
+.cm-leader { stroke: var(--muted); stroke-width: .8; }
+.cm-label { font: 400 15px var(--body); fill: var(--ink); paint-order: stroke; stroke: var(--oyster); stroke-width: 4px; stroke-linejoin: round; }
+.cm-marker:hover .cm-dot, .cm-marker:focus-visible .cm-dot, .cm-marker.is-active .cm-dot { fill: var(--accent-deep); }
+.cm-marker:hover .cm-label, .cm-marker:focus-visible .cm-label, .cm-marker.is-active .cm-label { text-decoration: underline; fill: var(--accent-deep); }
+.cm-marker:focus-visible .cm-dot { stroke: var(--accent); stroke-width: 3; }
+.coast-legend { display: none; }
+.coast-info { min-height: 56px; margin: 18px auto 0; max-width: 760px; text-align: center; font-size: 16px; line-height: 1.6; }
+.coast-info p { margin: 0; }
+.coast-info-default { color: var(--muted); }
+.coast-info-active strong { font-weight: 500; }
+.coast-info-active a { margin-left: 6px; font-size: 14px; font-weight: 500; text-underline-offset: 5px; white-space: nowrap; }
+.coast-caption { margin-top: 10px; text-align: center; font-size: 12.5px; color: var(--muted); }
+.coast-map:not(.is-enhanced) .coast-info { display: none; }
+/* Phones: labels are too small to read on the drawing, so show the numbered list instead. */
+@media (max-width: 700px) {
+  .cm-label, .cm-leader, .cm-gulf, .cm-rose { display: none; }
+  .cm-dot { r: 26px; stroke-width: 3; }
+  .cm-num { font-size: 30px; transform: translateY(7px); }
+  .coast-info { display: none; }
+  .coast-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: cm; }
+  .coast-legend li { counter-increment: cm; border-bottom: 1px solid var(--rule); }
+  .coast-legend a { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 0; font-size: 15px; line-height: 1.35; text-decoration: none; }
+  .coast-legend a::before { content: counter(cm); flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--oyster); font-size: 12px; font-weight: 500; }
+}
+@media (prefers-reduced-motion: reduce) { .cm-dot { transition: none; } }
+.cm-ripple { fill: none; stroke: var(--rule); stroke-width: 1; }
+.cm-ripple-2 { opacity: .55; }
+.vs-rock { fill: var(--sand); stroke: var(--ink); stroke-width: 1.2; }

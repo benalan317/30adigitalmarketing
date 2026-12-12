@@ -8,6 +8,7 @@ h1: "Hotel SEO for Boutique Hotels, Inns and Resorts on the Gulf Coast"
 lede: "Search, reviews and AI visibility that bring more travelers to your own booking engine, and fewer through a commission."
 blurb: "Direct bookings and a reputation that travelers trust before they ever arrive."
 group: industries
+variant: editorial
 order: 3
 related:
   - /services/seo/

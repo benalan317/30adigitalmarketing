@@ -7,6 +7,7 @@ eyebrow: "Markets"
 h1: "Gulf Coast Markets We Serve"
 lede: "Search, AI visibility and reputation for businesses from the Forgotten Coast to Alabama's beaches, and for national brands that want to win here."
 image_dir: "markets"
+page_script: markets-map
 banner_image: "gulf-coast-markets-banner"
 banner_alt: "Gouache illustration of a quiet Gulf Coast shoreline at sunset, with a pier on the left, a lighthouse on the right, and open sand between them."
 related:
@@ -22,6 +23,8 @@ Purpose: Hub for the seven market pages (group: markets). States plainly that we
 {% endcomment %}
 
 We focus on the Gulf Coast, and we work remotely. Below are the seven markets we cover, each with its own seasons, visitors, and competitors. The Gulf Coast is the one region we study closely.
+
+{% include coast-map.html %}
 
 {% include card-list.html group="markets" %}
 
