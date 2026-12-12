@@ -8,6 +8,7 @@ h1: "Law Firm SEO and Marketing for Professional Firms on the Gulf Coast"
 lede: "Search, AI visibility and clear expert content that help the right clients find your firm, trust it and make the call."
 blurb: "Law firms and wealth managers that win clients on expertise and reputation."
 group: industries
+variant: evidence
 order: 9
 related:
   - /services/ai-search-visibility/

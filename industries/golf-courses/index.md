@@ -8,6 +8,7 @@ h1: "Golf Course Marketing for Public, Semi-Private and Resort Courses"
 lede: "Search, reviews and a booking path that fill the tee sheet, sign up members and win outings and events."
 blurb: "Tee-time bookings, memberships, outings, and events."
 group: industries
+variant: ledger
 order: 5
 related:
   - /industries/wedding-venues/

@@ -8,6 +8,7 @@ h1: "Fishing Charter Marketing and Coastal Brand Marketing on the Gulf Coast"
 lede: "Search, reviews, and a simple booking path for charters, dive shops, outfitters, and coastal retail, so more people find you and book."
 blurb: "Retail, e-commerce, charter fishing, dive shops and outfitters that sell the coast to the country."
 group: industries
+variant: editorial
 order: 7
 related:
   - /industries/family-entertainment/

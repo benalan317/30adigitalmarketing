@@ -10,6 +10,7 @@ related:
   - /approach/
   - /industries/
 image_dir: "services"
+page_script: services-diagram
 banner_image: "30a-digital-marketing-services-overview-panoramic-hero"
 banner_alt: "Gouache illustration of a Gulf Coast workspace with a laptop analytics dashboard, planning notes, and 30A seaside architecture."
 ---
@@ -24,6 +25,8 @@ Our digital marketing services cover the whole path from being found to being ch
 {% include card-list.html group="services" split="flagship" %}
 
 ## How Our Digital Marketing Services Fit Together
+
+{% include visibility-system.html %}
 
 - **Be found.** SEO and AI search visibility put you in front of customers when they search or ask an AI tool.
 - **Be trusted.** Digital authority and reputation earn the reviews, coverage and links that make people believe you. Brand strategy makes sure everyone hears one clear message.

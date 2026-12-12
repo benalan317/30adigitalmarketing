@@ -8,6 +8,7 @@ h1: "Luxury Real Estate Marketing for Coastal Brokerages and Community Developer
 lede: "Search and AI visibility that put your brokerage or community in front of buyers who research for months before they ever call."
 blurb: "Search and AI visibility for brokerages and community developers selling to buyers who research first."
 group: industries
+variant: editorial
 order: 2
 related:
   - /services/brand-strategy/

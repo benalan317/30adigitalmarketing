@@ -8,6 +8,7 @@ h1: "Contractor SEO for Roofers, Builders and Home-Service Trades on the Gulf Co
 lede: "Local search, reviews and AI visibility that bring more quote requests and calls for the jobs you actually want."
 blurb: "Roofing, HVAC, pool, landscaping, remodeling, and custom builders: more quote requests, and calls."
 group: industries
+variant: evidence
 order: 10
 related:
   - /services/digital-authority/

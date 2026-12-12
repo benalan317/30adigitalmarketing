@@ -1,0 +1,52 @@
+{%- comment -%}
+  Interactive diagram: how search, AI visibility, authority and content work together (Dec 12, 2026).
+  Used on the Services hub. Without scripts it shows as a plain numbered list.
+  Script: assets/js/services-diagram.js (set page_script: services-diagram in the page's front matter).
+  Wording is taken from the flagship service pages; change it there first.
+{%- endcomment -%}
+<figure class="vs" data-vs>
+  <svg class="vs-art" viewBox="0 0 1000 240" aria-hidden="true" focusable="false">
+    <g class="vs-sea">
+      <path d="M0 214 q12 -6 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+      <path d="M36 230 q12 -5 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+    </g>
+    <path class="vs-route" d="M20 172 C 60 162, 95 150, 125 148 C 210 142, 290 108, 375 116 C 460 124, 540 152, 625 148 C 705 144, 780 150, 838 170"/>
+    <g class="vs-beams">
+      <path d="M862 58 L 742 30"/>
+      <path d="M862 61 L 724 61"/>
+      <path d="M862 64 L 742 92"/>
+    </g>
+    <path class="vs-rock" d="M826 183 C 842 168, 906 166, 924 183 Z"/>
+    <g class="vs-house">
+      <path d="M856 182 L 866 72 L 884 72 L 894 182 Z"/>
+      <path d="M859 106 L 891 106 M 862 142 L 888 142"/>
+      <path d="M858 72 L 892 72"/>
+      <rect x="866" y="50" width="18" height="22"/>
+      <path d="M862 50 L 875 36 L 888 50 Z"/>
+    </g>
+    <g class="vs-stops">
+      <circle cx="125" cy="148" r="10"/>
+      <circle cx="375" cy="116" r="10"/>
+      <circle cx="625" cy="148" r="10"/>
+    </g>
+  </svg>
+  <ol class="vs-list">
+    <li>
+      <button type="button" class="vs-stop" aria-expanded="false" aria-controls="vs-text-1"><span class="vs-num">1</span><span class="vs-name">Be found in search</span></button>
+      <div class="vs-text" id="vs-text-1"><p>A site built around the words your customers use, with proper technical groundwork and strategy for competitive niches.</p><a href="/services/seo/" data-track="services_diagram_click" data-loc="diagram" data-label="seo">Search Strategy &amp; SEO</a></div>
+    </li>
+    <li>
+      <button type="button" class="vs-stop" aria-expanded="false" aria-controls="vs-text-2"><span class="vs-num">2</span><span class="vs-name">Be named in AI answers</span></button>
+      <div class="vs-text" id="vs-text-2"><p>Clear, consistent information about your business, so AI tools describe it accurately and have the right reasons to recommend it.</p><a href="/services/ai-search-visibility/" data-track="services_diagram_click" data-loc="diagram" data-label="ai-search-visibility">AI Search Visibility</a></div>
+    </li>
+    <li>
+      <button type="button" class="vs-stop" aria-expanded="false" aria-controls="vs-text-3"><span class="vs-num">3</span><span class="vs-name">Be trusted</span></button>
+      <div class="vs-text" id="vs-text-3"><p>Earned press, accurate listings, and real community presence: the reasons people choose you, made easy to find.</p><a href="/services/digital-authority/" data-track="services_diagram_click" data-loc="diagram" data-label="digital-authority">Digital Authority &amp; Reputation</a></div>
+    </li>
+    <li>
+      <button type="button" class="vs-stop" aria-expanded="false" aria-controls="vs-text-4"><span class="vs-num">4</span><span class="vs-name">Be chosen</span></button>
+      <div class="vs-text" id="vs-text-4"><p>Content and sales assets help a ready buyer decide, and AI systems help your team answer faster and more consistently.</p><a href="/services/content/" data-track="services_diagram_click" data-loc="diagram" data-label="content">Content &amp; Sales Assets</a></div>
+    </li>
+  </ol>
+  <figcaption class="vs-caption">One team runs every step, so the work in each one supports the rest.</figcaption>
+</figure>

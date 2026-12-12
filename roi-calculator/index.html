@@ -200,6 +200,28 @@ details sit behind "Change the details behind these numbers". Status: draft for 
 .roi-more-body { display: flex; flex-direction: column; gap: 24px; padding-top: 18px; }
 .roi-figure:nth-child(odd):last-child { grid-column: 1 / -1; padding-right: 0; }
 .roi-table td:first-child small { display: block; font-size: 12px; font-weight: 300; color: var(--r-muted); }
+/* Share and print (Dec 12, 2026) */
+.roi-print-only { display: none; }
+@media print {
+  @page { margin: 16mm; }
+  body { background: #fff; }
+  .site-header, .site-footer, .breadcrumbs, .page-hero .lede, .roi-answer, .roi-inputs, .roi-dock, .roi-explain, .roi-actions, .roi-copy-area, .roi-diy, .related, .cta-band, .skip-link { display: none !important; }
+  .page-hero { padding: 0 0 8mm; text-align: left; align-items: flex-start; }
+  .page-hero h1 { font-size: 26pt; }
+  .page-body { max-width: none; padding: 0; }
+  .roi { display: block; margin: 0; }
+  .roi-results { position: static; background: none; padding: 0; gap: 14px; }
+  .roi-print-only { display: block; font-size: 10.5pt; line-height: 1.5; border-top: 1px solid #999; border-bottom: 1px solid #999; padding: 4mm 0; }
+  .roi-print-only p { margin: 0; }
+  .roi-print-only dl { display: grid; grid-template-columns: 52mm 1fr; gap: 1mm 6mm; margin: 2mm 0 0; }
+  .roi-print-only dt { color: #555; }
+  .roi-print-only dd { margin: 0; }
+  .roi-status { color: #000 !important; background: none !important; border: 1px solid #000; }
+  .roi-track { background: #e6e6e6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .roi-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .roi-table, .roi-figures, .roi-meters { break-inside: avoid; }
+  .page-hero { min-height: 0 !important; margin: 0 !important; }
+}
 </style>
 
 <div class="roi" id="roi">
@@ -255,6 +277,7 @@ details sit behind "Change the details behind these numbers". Status: draft for 
   </form>
 
   <section class="roi-results" id="roi-results" aria-live="polite" aria-label="Your results">
+    <div class="roi-print-only" id="roi-print-sum"></div>
     <p class="roi-eyebrow">Your result</p>
     <h2 class="roi-headline" id="roi-r-headline">&Nbsp;</h2>
     <p class="roi-sub" id="roi-r-sub"></p>
@@ -269,8 +292,10 @@ details sit behind "Change the details behind these numbers". Status: draft for 
       <a class="roi-btn-alt" href="/plans/diy-seo/">See Compass, the DIY SEO workflow</a>
     </div>
     <div class="roi-actions">
-      <a class="roi-btn" href="/strategy-call/">Check these numbers on a free call</a>
-      <button type="button" class="roi-link" id="roi-copy">Copy these results</button>
+      <a class="roi-btn" href="/strategy-call/" data-track="book_call_click" data-loc="roi_results">Check these numbers on a free call</a>
+      <button type="button" class="roi-link" id="roi-copy" data-track="roi_copy_results" data-loc="roi_results">Copy these results</button>
+      <button type="button" class="roi-link" id="roi-share" data-track="roi_share_link" data-loc="roi_results">Copy a link to share</button>
+      <button type="button" class="roi-link" id="roi-print" data-track="roi_print" data-loc="roi_results">Print or save as PDF</button>
     </div>
     <textarea class="roi-copy-area" id="roi-copy-area" readonly hidden aria-label="Your results as text"></textarea>
     <p class="roi-fine">These are estimates based on the numbers you enter, not guarantees. No one can promise rankings, AI mentions, or sales. On a free strategy call, we test your numbers against real search demand and competition in your market.</p>
@@ -770,13 +795,7 @@ details sit behind "Change the details behind these numbers". Status: draft for 
     return lines.join('\n');
   }
 
-  $('roi-copy').addEventListener('click', function () {
-    var text = summary(), area = $('roi-copy-area'), btn = this;
-    function fallback() { area.hidden = false; area.value = text; area.focus(); area.select(); btn.textContent = 'Select and copy the text below'; }
-    try {
-      navigator.clipboard.writeText(text).then(function () { area.hidden = true; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy these results'; }, 2000); }, fallback);
-    } catch (e) { fallback(); }
-  });
+  $('roi-copy').addEventListener('click', function () { copyText(summary() + '\nOpen these numbers: ' + shareURL(), this, 'Copy these results', 'Copied'); });
 
   $('roi-reset').addEventListener('click', function () { delete store[key()]; renderIndustry(); });
 
@@ -806,7 +825,81 @@ details sit behind "Change the details behind these numbers". Status: draft for 
     io.observe($('roi-form')); io.observe($('roi-results'));
   }
 
+  // ---------- Share link, print and tracking (Dec 12, 2026) ----------
+  // A shared link carries every input in the address (?industry=…&plan=…&f_close=…), so the person who opens it
+  // sees the same result. /roi-calculator/?plan=beacon#home-services also works, as the fit quiz uses it.
+  var Q = {};
+  try { new URLSearchParams(location.search).forEach(function (v, k) { Q[k] = v; }); } catch (e) {}
+  if (Q.plan && $('roi-plan-' + Q.plan)) $('roi-plan-' + Q.plan).checked = true;
+  if (Q.h && $('roi-h' + Q.h)) $('roi-h' + Q.h).checked = true;
+  if (Q.b === '1') $('roi-buildout').checked = true;
+  if (Q.r === '1') $('roi-repeat').checked = true;
+  if (Q.ramp != null && isFinite(parseFloat(Q.ramp))) state.ramp = Math.max(0, parseFloat(Q.ramp));
+  if (Q.mode && industry().modes.some(function (x) { return x.id === Q.mode; })) state.mode[state.industry] = Q.mode;
+  var restored = false;
+  Object.keys(Q).forEach(function (k) {
+    if (k.indexOf('f_') !== 0) return;
+    var n = parseFloat(Q[k]);
+    if (isFinite(n) && n >= 0) { entry().v[k.slice(2)] = n; restored = true; }
+  });
+
+  function shareURL() {
+    var r = last, p = new URLSearchParams();
+    if (!r) return location.href;
+    p.set('industry', state.industry);
+    p.set('mode', r.m.id);
+    p.set('plan', r.plan.id);
+    p.set('h', String(r.H));
+    if (r.build) p.set('b', '1');
+    if (r.repeat) p.set('r', '1');
+    p.set('ramp', String(state.ramp));
+    Object.keys(r.v).forEach(function (k) { p.set('f_' + k, String(r.v[k])); });
+    if (entry().manual != null) p.set('profit', String(Math.round(entry().manual * 100) / 100));
+    return location.origin + location.pathname + '?' + p.toString() + '#roi-results';
+  }
+  function copyText(text, btn, label, doneLabel) {
+    var area = $('roi-copy-area');
+    function fallback() { area.hidden = false; area.value = text; area.focus(); area.select(); btn.textContent = 'Select and copy the text below'; }
+    try {
+      navigator.clipboard.writeText(text).then(function () { area.hidden = true; btn.textContent = doneLabel; setTimeout(function () { btn.textContent = label; }, 2000); }, fallback);
+    } catch (e) { fallback(); }
+  }
+  $('roi-share').addEventListener('click', function () { copyText(shareURL(), this, 'Copy a link to share', 'Link copied'); });
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fillPrint() {
+    var r = last; if (!r) return;
+    var ind = industry(), m = r.m;
+    var today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    var rows = [
+      ['Business', ind.name + ' (' + m.label.toLowerCase() + ')'],
+      ['Plan', r.plan.name + ', ' + money.format(r.plan.price) + ' a month for ' + r.H + ' months' + (r.build ? ', plus the Website Buildout' : '')],
+      ['Profit from one new ' + m.unit[0], money.format(Math.round(r.gp)) + (r.repeat ? ' (with repeat business)' : ' (first year)')],
+      [cap(m.lead[1]) + ' that become ' + m.unit[1], whole.format(r.v.close) + ' out of 100'],
+      ['Extra work you can take on', whole.format(r.v.cap) + ' a month'],
+      ['Customers you could win', whole.format(r.v.market) + ' a year'],
+      ['Inquiries start after', dec1.format(state.ramp) + (state.ramp === 1 ? ' month' : ' months') + ', plus ' + dec1.format(r.v.cycle) + (r.v.cycle === 1 ? ' month' : ' months') + ' to close a sale']
+    ];
+    $('roi-print-sum').innerHTML = '<p><strong>Prepared ' + esc(today) + '</strong> with the 30A Digital Marketing ROI calculator. Open these numbers online: ' + esc(shareURL().replace(/^https?:\/\//, '').split('?')[0]) + '</p>' +
+      '<dl>' + rows.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>';
+  }
+  $('roi-print').addEventListener('click', function () { fillPrint(); window.print(); });
+  window.addEventListener('beforeprint', fillPrint);
+
+  var usedSent = false;
+  function used() {
+    if (usedSent || typeof window.gtag !== 'function') return;
+    usedSent = true;
+    try { window.gtag('event', 'roi_calculator_use', { industry: state.industry, plan: (last && last.plan.id) || '', transport_type: 'beacon' }); } catch (e) { /* ignore */ }
+  }
+  root.addEventListener('input', used);
+  root.addEventListener('change', used);
+
   renderIndustry();
+  if (Q.profit != null && isFinite(parseFloat(Q.profit)) && parseFloat(Q.profit) >= 0) { entry().manual = parseFloat(Q.profit); compute(); }
+  if ((restored || Q.plan) && typeof window.gtag === 'function') {
+    try { window.gtag('event', 'roi_calculator_open_shared', { industry: state.industry, plan: Q.plan || '' }); } catch (e) { /* ignore */ }
+  }
 })();
 </script>
 
