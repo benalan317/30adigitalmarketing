@@ -15,9 +15,6 @@ layout: default
     <div class="page-hero-shade" aria-hidden="true"></div>
     <div class="page-hero-text">
       {%- unless page.no_breadcrumbs %}{% include breadcrumbs.html %}{% endunless %}
-      {%- if page.eyebrow %}
-      <span class="eyebrow">{{ page.eyebrow }}</span>
-      {%- endif %}
       <h1>{{ page.h1 | default: page.title }}</h1>
       {%- if lede %}
       <p class="lede">{{ lede }}</p>
@@ -27,9 +24,6 @@ layout: default
   {%- else %}
   <header class="page-hero">
     {%- unless page.no_breadcrumbs %}{% include breadcrumbs.html %}{% endunless %}
-    {%- if page.eyebrow %}
-    <span class="eyebrow">{{ page.eyebrow }}</span>
-    {%- endif %}
     <h1>{{ page.h1 | default: page.title }}</h1>
     {%- if lede %}
     <p class="lede">{{ lede }}</p>

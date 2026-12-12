@@ -15,7 +15,6 @@
            width="1200" height="900" loading="lazy" alt="">
       <span class="card-shade" aria-hidden="true"></span>
       {%- endif %}
-      <span class="card-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
       <span class="card-title">{{ c.title | escape }}</span>
       {%- if c.blurb %}
       <span class="card-blurb">{{ c.blurb }}</span>

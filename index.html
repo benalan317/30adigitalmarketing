@@ -29,9 +29,7 @@ FAQ wording lives in _data/home_faq.yml.
        fetchpriority="high"
        alt="Painted view of a Gulf Coast beach at sunset, with wet sand reflecting orange sky and white coastal villas on the dunes at the right">
   <div class="hero-shade" aria-hidden="true"></div>
-  <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-content">
-    <span class="eyebrow">Search, reputation, and AI visibility</span>
     <h1><span class="hl"><span>Be found.</span></span> <span class="hl"><span><em>Be chosen.</em></span></span></h1>
     <p>You've built a name people on 30A and the Gulf Coast trust. As a digital marketing agency, we help customers find your business, trust it, and take the next step.</p>
     <div class="hero-actions">
@@ -57,7 +55,6 @@ FAQ wording lives in _data/home_faq.yml.
 
 <section class="statement">
   <span class="rule" aria-hidden="true"></span>
-  <span class="eyebrow">Our point of view</span>
   <h2>Your good name already exists. Search should reflect it.</h2>
   <p>Your reputation drives repeat guests, referrals, and positive reviews. Our work is to make the online picture match the real one, so that when someone searches, asks an AI tool, or reads your reviews, they meet the excellent business you've built.</p>
   <a class="link-caps" href="/approach/">Our approach</a>
@@ -67,7 +64,6 @@ FAQ wording lives in _data/home_faq.yml.
   <div class="columns-inner">
     {%- for s in flagship %}
     <a class="column" href="{{ s.url }}">
-      <span class="num">0{{ forloop.index }}</span>
       <h3>{{ s.title | escape }}</h3>
       <p>{{ s.home_blurb | default: s.blurb }}</p>
     </a>
@@ -78,23 +74,19 @@ FAQ wording lives in _data/home_faq.yml.
 <section class="after-book" aria-labelledby="after-book-title" data-track-view="after-book">
   <div class="after-book-inner">
     <div class="after-book-head">
-      <span class="eyebrow">After you book</span>
-      <h2 id="after-book-title">Three Steps. You Approve Each One.</h2>
-      <p>Nothing on your site changes until you've said yes.</p>
+      <h2 id="after-book-title">What Happens after You Book</h2>
+      <p>Three steps, and nothing on your site changes until you've said yes.</p>
     </div>
     <ol class="after-book-list">
       <li>
-        <span class="num">01</span>
         <h3>The Strategy Call</h3>
         <p>Half an hour on Zoom, Google Meet, or whichever platform is most convenient. We look at how you show up on Google and in AI answers today and tell you what we'd do first. There's no charge, and the findings are yours.</p>
       </li>
       <li>
-        <span class="num">02</span>
         <h3>The Research Month</h3>
         <p>Before we change anything, we study your business, your market, and the companies your customers compare you with. You get a written report with the plan for the year ahead.</p>
       </li>
       <li>
-        <span class="num">03</span>
         <h3>Two Months to See the Work</h3>
         <p>You see what we deliver and how we work, with no contract signed. At the end of month three, you decide whether we carry on. If it doesn't feel right, we part on good terms.</p>
       </li>
@@ -106,14 +98,12 @@ FAQ wording lives in _data/home_faq.yml.
   <div class="free-tools-inner">
     <div class="free-tools-head">
       <span class="steps-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="eyebrow">Free resources</span>
-      <h2 id="free-tools-title">Start on Your Own Terms.</h2>
+      <h2 id="free-tools-title">Start on Your Own Terms</h2>
       <p>Three tools you can use before we talk, no signup needed. If you do call, bring your results to the meeting.</p>
     </div>
     <ol class="free-tools-list">
       <li>
         <a class="free-tool" href="/fit-quiz/" data-track="home_free_tool_click" data-loc="card" data-label="quiz">
-          <span class="num">01</span>
           <h3>Find Your Fit</h3>
           <p>Twelve quick questions. You'll see the plan that suits your business best, a runner-up, and the services that would matter most.</p>
           <span class="free-tool-time">About 3 minutes</span>
@@ -122,7 +112,6 @@ FAQ wording lives in _data/home_faq.yml.
       </li>
       <li>
         <a class="free-tool" href="/roi-calculator/" data-track="home_free_tool_click" data-loc="card" data-label="roi-calculator">
-          <span class="num">02</span>
           <h3>Calculate the Economics of Our Engagement</h3>
           <p>Enter your prices and margins to see how many new customers a plan requires to pay for itself.</p>
           <span class="free-tool-time">A few minutes</span>
@@ -131,7 +120,6 @@ FAQ wording lives in _data/home_faq.yml.
       </li>
       <li>
         <a class="free-tool" href="/free-audit/" data-track="home_free_tool_click" data-loc="card" data-label="free-audit">
-          <span class="num">03</span>
           <h3>See Where Your Site Stands</h3>
           <p>Three free tools and our AI prompt produce a search and AI visibility report on your site.</p>
           <span class="free-tool-time">About an hour</span>
@@ -140,7 +128,7 @@ FAQ wording lives in _data/home_faq.yml.
       </li>
     </ol>
     <div class="quiz-starter" aria-labelledby="quiz-starter-title">
-      <h3 id="quiz-starter-title">Or Start the Quiz Here.</h3>
+      <h3 id="quiz-starter-title">Or Start the Quiz Here</h3>
       <p>Pick your industry to go straight to the next question.</p>
       <ul class="quiz-starter-list">
         <li><a href="/fit-quiz/?industry=vacation-rentals" data-track="home_quiz_start_click" data-loc="starter" data-label="vacation-rentals">Vacation Rentals</a></li>
@@ -160,8 +148,7 @@ FAQ wording lives in _data/home_faq.yml.
 </section>
 
 <section class="plans-teaser" aria-labelledby="plans-title" data-track-view="plans">
-  <span class="eyebrow">Plans &amp; pricing</span>
-  <h2 id="plans-title">Published Prices. Three-Month Trial Period.</h2>
+  <h2 id="plans-title">Published Prices and a Three-Month Trial Period</h2>
   <p>We help you choose an engagement level and service mix during our strategy call.</p>
   <ul class="plan-tiles">
     <li>
@@ -199,7 +186,7 @@ FAQ wording lives in _data/home_faq.yml.
 </section>
 
 <section class="industries-strip" aria-labelledby="strip-title" data-tabs data-track-view="industries">
-  <h2 id="strip-title">For the Businesses That Define the Gulf Coast.</h2>
+  <h2 id="strip-title">For the Businesses That Define the Gulf Coast</h2>
   <div class="strip-tabs" role="tablist" aria-label="Browse by industry or by market" hidden>
     <button type="button" role="tab" id="tab-industry" aria-controls="panel-industry" aria-selected="true" data-track="home_tab_click" data-loc="strip" data-label="industry">By Industry</button>
     <button type="button" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="false" tabindex="-1" data-track="home_tab_click" data-loc="strip" data-label="market">By Market</button>
@@ -228,8 +215,7 @@ FAQ wording lives in _data/home_faq.yml.
 <section class="home-insights" aria-labelledby="home-insights-title" data-track-view="insights">
   <div class="home-insights-inner">
     <div class="home-insights-head">
-      <span class="eyebrow">Insights</span>
-      <h2 id="home-insights-title">Latest from Insights.</h2>
+      <h2 id="home-insights-title">Latest from Insights</h2>
       <p>Tips, strategies, insights, and news for Gulf Coast business owners.</p>
     </div>
     {% include post-grid.html limit=3 track="home_insight_click" %}
@@ -240,8 +226,7 @@ FAQ wording lives in _data/home_faq.yml.
 <section class="home-faq" aria-labelledby="home-faq-title" data-track-view="faq">
   <div class="home-faq-inner">
     <div class="home-faq-head">
-      <span class="eyebrow">Questions</span>
-      <h2 id="home-faq-title">Common Questions.</h2>
+      <h2 id="home-faq-title">Common Questions</h2>
     </div>
     <div class="home-faq-list">
       {%- for f in faq %}
@@ -273,8 +258,7 @@ FAQ wording lives in _data/home_faq.yml.
   <span class="cta-close-rule" aria-hidden="true"></span>
   <div class="cta-close-inner">
     <div class="cta-close-head">
-      <span class="eyebrow">Free strategy call</span>
-      <h2 id="cta-close-title"><span class="cl"><span>Start with a</span></span> <span class="cl"><span>Free Strategy</span></span> <span class="cl"><span><em>Call.</em></span></span></h2>
+      <h2 id="cta-close-title"><span class="cl"><span>Start with a</span></span> <span class="cl"><span>Free Strategy</span></span> <span class="cl"><span>Call</span></span></h2>
     </div>
     <div class="cta-close-side">
       <p>We'll look at how your business shows up in search and AI answers today and tell you what we'd do first. It costs nothing, and you'll come away with something useful.</p>

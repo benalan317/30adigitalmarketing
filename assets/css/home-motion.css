@@ -17,7 +17,6 @@
   @keyframes mo-up     { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   @keyframes mo-rise   { from { transform: translateY(105%); } to { transform: none; } }
   @keyframes mo-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
-  @keyframes mo-bloom  { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: .55; } }
   @keyframes mo-lay    { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0); } }
   @keyframes mo-wipe   { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes mo-draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -32,11 +31,6 @@
 
   /* ---------- Hero: plays once when the page opens ---------- */
   .hero-photo { animation: mo-settle 3.4s cubic-bezier(.22, 1, .36, 1) both; }
-  .hero-glow {
-    position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(62% 42% at 50% 64%, rgba(255, 196, 128, .34), rgba(255, 196, 128, 0) 70%);
-    animation: mo-bloom 5s ease-out .6s both;
-  }
   .home .header-inner { animation: mo-fade 1.2s ease .9s both; }
   .hero h1 .hl { display: block; overflow: hidden; padding: .04em .2em .12em; margin: -.04em -.2em -.12em; }
   .hero h1 .hl > span { display: block; animation: mo-rise 1.1s cubic-bezier(.22, 1, .36, 1) .3s both; }
@@ -56,16 +50,6 @@
   .home-faq-list details[open]::details-content { height: auto; }
   .cta-close .btn-solid .ar { display: inline-block; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
   .cta-close .btn-solid:hover .ar { transform: translateX(4px); }
-  .plan-tile { position: relative; overflow: hidden; }
-  .plan-tile::after {
-    content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; pointer-events: none;
-    background: linear-gradient(100deg, rgba(255, 236, 205, 0), rgba(255, 236, 205, .16), rgba(255, 236, 205, 0));
-    transform: translateX(-170%) skewX(-12deg);
-  }
-  .plan-tile:hover::after { transform: translateX(330%) skewX(-12deg); transition: transform 1.4s cubic-bezier(.22, 1, .36, 1); }
-  .plan-tiles li:nth-child(1) .plan-tile { box-shadow: 0 30px 80px -36px rgba(226, 150, 90, .28); }
-  .plan-tiles li:nth-child(2) .plan-tile { box-shadow: 0 30px 80px -34px rgba(226, 150, 90, .46); }
-  .plan-tiles li:nth-child(3) .plan-tile { box-shadow: 0 30px 80px -32px rgba(226, 150, 90, .66); }
 
   /* ---------- Plank rules: 5 dashes, 14px each, 10px gaps, so exactly 110px ---------- */
   .after-book-head::before, .home-insights-head::before, .home-faq-head::before,
@@ -193,7 +177,6 @@
 .cta-close h2 { margin: 0; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(52px, 8.2vw, 124px); line-height: .98; letter-spacing: -1px; }
 .cta-close h2 .cl { display: block; overflow: hidden; padding: .04em .1em .1em; margin: -.04em -.1em -.1em; }
 .cta-close h2 .cl > span { display: block; }
-.cta-close h2 em { font-style: italic; color: var(--accent); }
 .cta-close-side { flex: 1 1 320px; max-width: 400px; padding-bottom: 14px; }
 .cta-close-side > p { margin: 0 0 32px; max-width: none; font-size: 19px; font-weight: 300; line-height: 1.6; color: var(--ink); }
 .cta-close .btn-solid { display: flex; justify-content: space-between; min-height: 60px; padding: 0 28px; }
