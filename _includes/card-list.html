@@ -1,8 +1,46 @@
 {%- comment -%}
   Lists every page in a group as a linked card.
   Use:  {% include card-list.html group="services" %}
+  Optional:  split="flagship"  shows pages with `flagship: true` as large photo cards, then the other pages as plain rows under a "More Ways We Help" heading.
 {%- endcomment -%}
 {%- assign cards = site.pages | where: "group", include.group | sort: "order" -%}
+{%- if include.split == "flagship" -%}
+{%- assign lead_cards = cards | where: "flagship", true -%}
+{%- assign row_cards = cards | where_exp: "c", "c.flagship != true" -%}
+<ul class="card-list card-list-lead">
+  {%- for c in lead_cards %}
+  <li{% if c.card_image %} class="has-photo"{% endif %}>
+    <a href="{{ c.url }}">
+      {%- if c.card_image %}
+      <img class="card-photo"
+           src="/images/{{ c.image_dir | default: 'industries' }}/{{ c.card_image }}.webp"
+           srcset="/images/{{ c.image_dir | default: 'industries' }}/{{ c.card_image }}-640.webp 640w, /images/{{ c.image_dir | default: 'industries' }}/{{ c.card_image }}.webp 1200w"
+           sizes="(min-width: 960px) 360px, (min-width: 640px) 45vw, 92vw"
+           width="1200" height="900" loading="lazy" alt="">
+      <span class="card-shade" aria-hidden="true"></span>
+      {%- endif %}
+      <span class="card-title">{{ c.title | escape }}</span>
+      {%- if c.blurb %}
+      <span class="card-blurb">{{ c.blurb }}</span>
+      {%- endif %}
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+<h2 class="card-list-more">More Ways We Help</h2>
+<ul class="card-list card-list-rows">
+  {%- for c in row_cards %}
+  <li>
+    <a href="{{ c.url }}">
+      <span class="card-title">{{ c.title | escape }}</span>
+      {%- if c.blurb %}
+      <span class="card-blurb">{{ c.blurb }}</span>
+      {%- endif %}
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else -%}
 <ul class="card-list">
   {%- for c in cards %}
   <li{% if c.card_image %} class="has-photo"{% endif %}>
@@ -23,3 +61,4 @@
   </li>
   {%- endfor %}
 </ul>
+{%- endif -%}

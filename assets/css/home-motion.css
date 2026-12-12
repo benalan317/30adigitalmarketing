@@ -178,9 +178,9 @@
 .cta-close h2 .cl { display: block; overflow: hidden; padding: .04em .1em .1em; margin: -.04em -.1em -.1em; }
 .cta-close h2 .cl > span { display: block; }
 .cta-close-side { flex: 1 1 320px; max-width: 400px; padding-bottom: 14px; }
-.cta-close-side > p { margin: 0 0 32px; max-width: none; font-size: 19px; font-weight: 300; line-height: 1.6; color: var(--ink); }
+.cta-close-side > p { margin: 0 0 32px; max-width: none; font-size: 19px; font-weight: 400; line-height: 1.6; color: var(--ink); }
 .cta-close .btn-solid { display: flex; justify-content: space-between; min-height: 60px; padding: 0 28px; }
-.cta-close .cta-note { margin: 20px 0 0; max-width: none; font-size: 14px; font-weight: 300; color: var(--muted); }
+.cta-close .cta-note { margin: 20px 0 0; max-width: none; font-size: 14px; font-weight: 400; color: var(--muted); }
 
 /* ---------- Compact header (hidden until the hero has scrolled away; shown by home-motion.js) ---------- */
 .home-sticky {
