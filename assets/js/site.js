@@ -407,7 +407,7 @@
       }
     });
     var pct = Math.round((i / steps.length) * 100);
-    fillEl.style.width = pct + '%';
+    fillEl.style.transform = 'scaleX(' + (pct / 100) + ')';
     sunEl.style.left = pct + '%';
     countEl.textContent = 'Question ' + (i + 1) + ' of ' + steps.length;
     backBtn.textContent = i === 0 ? 'Intro' : 'Back';

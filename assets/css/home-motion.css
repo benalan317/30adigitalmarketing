@@ -23,7 +23,7 @@
   @keyframes mo-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   @keyframes mo-grow   { from { transform: scaleX(0); } to { transform: none; } }
   @keyframes mo-ink    { from { color: #C9C2B4; } to { color: var(--ink); } }
-  @keyframes mo-warm   { 0% { background-color: #F4F0E7; } 60% { background-color: #F3E8DD; } 100% { background-color: #ECDDD3; } }
+  @keyframes mo-warm   { 0% { background-color: var(--oyster); } 60% { background-color: #F3E8DD; } 100% { background-color: #ECDDD3; } }
   @keyframes mo-sink   { from { transform: translateY(0); background-color: #EBC07A; } to { transform: translateY(calc(100vh - 220px)); background-color: #C66D54; } }
   @keyframes mo-parallax { from { opacity: .2; transform: translateY(110px); } to { opacity: 1; transform: none; } }
 
